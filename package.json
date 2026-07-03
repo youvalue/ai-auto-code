@@ -1,0 +1,58 @@
+{
+  "name": "ai-auto-code",
+  "version": "0.1.0",
+  "description": "ContextHub - A tool that helps other AI agents manage memory, validate outputs, and collaborate",
+  "private": true,
+  "packageManager": "pnpm@8.15.0",
+  "scripts": {
+    "build": "npm run backend:build && npm run frontend:build",
+    "dev": "concurrently -n backend,frontend -c green,blue \"npm run backend:start:dev\" \"npm run frontend:dev\"",
+    "backend": "npm --prefix apps/backend run",
+    "frontend": "npm --prefix apps/frontend run",
+    "backend:build": "npm --prefix apps/backend run build",
+    "frontend:build": "npm --prefix apps/frontend run build",
+    "backend:start:dev": "npm --prefix apps/backend run start:dev",
+    "frontend:dev": "npm --prefix apps/frontend run dev",
+    "backend:test": "npm --prefix apps/backend run test",
+    "frontend:test": "npm --prefix apps/frontend run test",
+    "backend:type-check": "npm --prefix apps/backend run type-check",
+    "frontend:type-check": "npm --prefix apps/frontend run type-check",
+    "lint": "concurrently -n backend,frontend -c green,blue \"npm run backend lint\" \"npm run frontend lint\"",
+    "lint:fix": "concurrently -n backend,frontend -c green,blue \"npm run backend lint:fix\" \"npm run frontend lint:fix\"",
+    "type-check": "npm run backend:type-check && npm run frontend:type-check",
+    "test": "npm run backend:test && npm run frontend:test",
+    "db:generate": "npm --prefix apps/backend run db:generate",
+    "db:migrate": "npm --prefix apps/backend run db:migrate",
+    "db:deploy": "npm --prefix apps/backend run db:deploy",
+    "db:studio": "npm --prefix apps/backend run db:studio",
+    "prepare": "husky install"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@typescript-eslint/eslint-plugin": "^6.0.0",
+    "@typescript-eslint/parser": "^6.0.0",
+    "concurrently": "^8.2.0",
+    "eslint": "^8.56.0",
+    "eslint-config-prettier": "^9.1.0",
+    "husky": "^8.0.0",
+    "lint-staged": "^15.0.0",
+    "prettier": "^3.0.0",
+    "typescript": "^5.0.0"
+  },
+  "lint-staged": {
+    "*.{ts,tsx}": [
+      "eslint --fix",
+      "prettier --write"
+    ],
+    "*.{js,jsx}": [
+      "eslint --fix",
+      "prettier --write"
+    ],
+    "*.json": [
+      "prettier --write"
+    ]
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
